@@ -1,0 +1,520 @@
+body {
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+h1 {
+    color :#1e293b;
+    text-align: center;
+}
+
+h2 {
+    color: #475569;
+    text-align: center;
+}
+
+ol {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px 40px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.complete-btn {
+    background-color: #16a085;
+}
+
+.delete-btn {
+    background-color: #e17055
+}
+
+.add-btn {
+    background-color: #4a69bd
+}
+
+.update-btn {
+    background-color: #718093
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #4a69bd;
+}
+
+.message {
+    padding: 12px;
+    margin: 15px auto;
+    max-width: 400px;
+    border-radius: 8px;
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.message.success {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.message.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.search-btn {
+    background-color: #4a69bd
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+h1 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #475569;
+}
+
+form {
+    margin: 12px 0;
+}
+
+input, select {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #3b82f6;
+}
+
+button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.search-btn {
+    background: #2563eb;
+}
+
+.add-btn {
+    background: #16a34a;
+}
+
+.complete-btn {
+    background: #0d9488;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.update-btn {
+    background: #d97706;
+}
+
+li {
+    background: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.message {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.sort_btn {
+    background-color: #2563eb;
+}
+
+/* Сортировка */
+.sort_btn {
+background: #475569;
+}
+
+select {
+cursor: pointer;
+}
+
+/* Пагинация */
+.pagination {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+margin: 25px 0;
+}
+
+.pagination a {
+background: #2563eb;
+color: white;
+padding: 10px 16px;
+border-radius: 8px;
+text-decoration: none;
+transition: 0.2s;
+}
+
+.pagination a:hover {
+background: #1d4ed8;
+}
+
+.pagination span {
+color: #475569;
+font-weight: bold;
+}
+
+/* Модальное окно */
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.6);
+justify-content: center;
+align-items: center;
+z-index: 1000;
+}
+
+.modal.active {
+display: flex;
+}
+
+.modal-content {
+background: white;
+padding: 30px;
+border-radius: 12px;
+width: 90%;
+max-width: 400px;
+text-align: center;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+color: #1e293b;
+}
+
+.modal-content p {
+color: #64748b;
+margin-bottom: 20px;
+}
+
+#cancel-delete {
+background: #64748b;
+}
+
+/* Горизонтальное расположение кнопок */
+.modal-content {
+display: block;
+text-align: center;
+}
+
+#cancel-delete,
+#confirm-delete-form {
+display: inline-block;
+vertical-align: middle;
+margin: 0 5px;
+}
+
+#confirm-delete-form button {
+margin: 0;
+}
+
+/* ===== Страницы авторизации ===== */
+
+.auth-page {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 25px;
+background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+
+.auth-card {
+width: 100%;
+max-width: 430px;
+padding: 35px;
+background: #ffffff;
+border-radius: 18px;
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.auth-card h1 {
+text-align: center;
+color: #1e293b;
+margin-bottom: 28px;
+font-size: 28px;
+}
+
+.auth-card form p {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-bottom: 20px;
+color: #334155;
+font-weight: 600;
+}
+
+.auth-card input {
+width: 100%;
+padding: 12px 14px;
+border: 1px solid #cbd5e1;
+border-radius: 9px;
+outline: none;
+font-size: 15px;
+transition: 0.2s;
+}
+
+.auth-card input:focus {
+border-color: #2563eb;
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.auth-card button {
+width: 100%;
+padding: 13px;
+margin-top: 10px;
+border: none;
+border-radius: 9px;
+background: #2563eb;
+color: white;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.auth-card button:hover {
+background: #1d4ed8;
+transform: translateY(-2px);
+}
+
+.auth-card a {
+color: #2563eb;
+text-decoration: none;
+font-weight: 600;
+}
+
+.auth-card a:hover {
+text-decoration: underline;
+}
+
+.auth-card > p {
+margin-top: 22px;
+text-align: center;
+color: #64748b;
+}
+
+.auth-card ul {
+padding-left: 20px;
+color: #64748b;
+font-size: 13px;
+margin-bottom: 15px;
+}
+
+.auth-card .errorlist {
+color: #dc2626;
+font-size: 13px;
+}
+
+/* ===== Исправленные страницы авторизации ===== */
+
+body.auth-page {
+max-width: none;
+width: 100%;
+min-height: 100vh;
+margin: 0;
+padding: 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #0f172a, #1e40af);
+}
+
+.auth-card {
+width: 100%;
+max-width: 420px;
+padding: 40px 35px;
+background: #ffffff;
+border-radius: 18px;
+box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.auth-card h1 {
+color: #1e293b;
+text-align: center;
+font-size: 28px;
+margin: 0 0 10px;
+}
+
+.auth-subtitle {
+text-align: center;
+color: #64748b;
+margin-bottom: 30px;
+}
+
+.auth-card form {
+margin: 0;
+}
+
+.auth-card form p {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-bottom: 20px;
+color: #334155;
+font-weight: 600;
+}
+
+.auth-card input {
+width: 100%;
+padding: 13px;
+border: 1px solid #cbd5e1;
+border-radius: 9px;
+font-size: 15px;
+}
+
+.auth-card input:focus {
+border-color: #2563eb;
+outline: none;
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.auth-card button {
+width: 100%;
+padding: 14px;
+margin-top: 8px;
+background: #2563eb;
+border-radius: 9px;
+font-size: 16px;
+}
+
+.auth-card button:hover {
+background: #1d4ed8;
+}
+
+.auth-footer {
+margin: 25px 0 0;
+text-align: center;
+color: #64748b;
+font-size: 14px;
+}
+
+.auth-footer a {
+color: #2563eb;
+font-weight: 600;
+}
+
+.auth-card .errorlist {
+color: #dc2626;
+font-size: 13px;
+font-weight: normal;
+}
+
+/* Кнопка применения фильтров */
+.apply-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.apply-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Кнопка восстановления */
+.restore-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.restore-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Кнопка выхода */
+.logout-btn {
+    background-color: #64748b;
+    color: white;
+}
+
+.logout-btn:hover {
+    background-color: #475569;
+}

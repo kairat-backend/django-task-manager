@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card">
+        <h1>С возвращением!</h1>
+        <p class="auth-sumtitle">Войдите в свой аккаунт</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <p class="auth-footer">Нет аккаунта? <a href="/register/">Зарегистрироваться</a></p>
+    </div>
+</body>
+</html>
