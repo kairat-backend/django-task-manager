@@ -518,3 +518,74 @@ font-weight: normal;
 .logout-btn:hover {
     background-color: #475569;
 }
+
+/* ===== Мобильная адаптация ===== */
+
+@media (max-width: 600px) {
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    ol {
+        width: 100%;
+        margin: 15px 0;
+        padding: 15px 25px;
+    }
+
+    li {
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    input,
+    select {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        max-width: 100%;
+        min-height: 42px;
+    }
+
+    li form {
+        margin: 10px 0;
+    }
+
+    li form input,
+    li form button {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .pagination a {
+        padding: 10px 12px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+}
