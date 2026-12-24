@@ -589,3 +589,81 @@ font-weight: normal;
         padding: 25px 20px;
     }
 }
+
+/* ===== НОВЫЙ ДИЗАЙН АВТОРИЗАЦИИ ===== */
+
+body.auth-page {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 45px 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.auth-card form p {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.auth-card button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body.auth-page {
+        padding: 18px;
+    }
+
+    .auth-card {
+        max-width: 100%;
+        padding: 35px 25px;
+        border-radius: 18px;
+    }
+
+    .auth-card h1 {
+        font-size: 26px;
+    }
+}
