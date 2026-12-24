@@ -667,3 +667,166 @@ body.auth-page {
         font-size: 26px;
     }
 }
+
+/* ===== НОВЫЙ ДИЗАЙН ГЛАВНОЙ СТРАНИЦЫ ===== */
+
+body:not(.auth-page) {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+body:not(.auth-page) h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+body:not(.auth-page) h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+/* Поиск и сортировка */
+
+body:not(.auth-page) form[action="/"] {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+body:not(.auth-page) form[action="/"] input {
+    flex: 1;
+    min-width: 180px;
+}
+
+body:not(.auth-page) form[action="/"] select {
+    flex: 1;
+    min-width: 150px;
+}
+
+.apply-btn {
+    background: #2563eb;
+    padding: 13px 22px;
+}
+
+/* Список задач */
+
+body:not(.auth-page) ol {
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 10px 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+body:not(.auth-page) li {
+    list-style-position: inside;
+    background: white;
+    padding: 22px;
+    margin: 15px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    font-size: 18px;
+}
+
+/* Кнопки */
+
+body:not(.auth-page) button {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 10px;
+}
+
+.complete-btn {
+    background: #0d9488;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.update-btn {
+    background: #d97706;
+}
+
+.add-btn {
+    background: #2563eb;
+}
+
+.restore-btn {
+    background: #16a34a;
+}
+
+/* Поля задач */
+
+body:not(.auth-page) li input {
+    width: 100%;
+    max-width: 350px;
+}
+
+body:not(.auth-page) li form {
+    margin: 10px 0;
+}
+
+/* Статистика */
+
+body:not(.auth-page) .pagination {
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+
+    body:not(.auth-page) {
+        padding: 20px 15px;
+    }
+
+    body:not(.auth-page) h1 {
+        font-size: 27px;
+    }
+
+    body:not(.auth-page) h2 {
+        font-size: 21px;
+    }
+
+    body:not(.auth-page) form[action="/"] {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    body:not(.auth-page) form[action="/"] input,
+    body:not(.auth-page) form[action="/"] select,
+    body:not(.auth-page) form[action="/"] button {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    body:not(.auth-page) li {
+        padding: 16px;
+        font-size: 17px;
+        border-radius: 14px;
+    }
+
+    body:not(.auth-page) li form button {
+        width: 100%;
+    }
+
+    body:not(.auth-page) li form input {
+        max-width: 100%;
+    }
+
+    body:not(.auth-page) .pagination {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
