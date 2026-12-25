@@ -1,116 +1,265 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
-    <title>Task manager</title>
+    <title>Task Manager</title>
 </head>
-<body>
-    <h1>Task manager</h1>
-    <h2>Добро пожаловать!</h2>
-<form method="GET" action="/">
-    <input
-        type="text"
-        name="search"
-        placeholder="Поиск задач..."
-        value="{{ poisk }}"
-    >
+<body class="dashboard-page">
 
-    <select name="sort">
-        <option value="new" {% if sort == 'new' %}selected{% endif %}>Сначала новые</option>
-        <option value="old" {% if sort == 'old' %}selected{% endif %}>Сначала старые</option>
-        <option value="title" {% if sort == 'title' %}selected{% endif %}>По алфавиту</option>
-    </select>
+<div class="dashboard">
 
-    <button class="apply-btn" type="submit">Применить</button>
-</form>
-<ol>
-{% for i in page_obj %}
-<li>
-{{ i.title }}
-<form method="POST" action="/complete/{{ i.id }}/">
-{% csrf_token %}
-<button class="complete-btn" type="submit">Выполнено</button>
-</form>
-<form method="POST" action="/delete/{{ i.id }}/">
-{% csrf_token %}
-<button type="button" class='delete-btn open-delete-modal' data-url="/delete/{{ i.id }}/">Удалить</button>
-</form>
-    <form method="POST" action="/update/{{ i.id }}/">
-{% csrf_token %}
-<input type="text" name="title">
-<button class="update-btn" type="submit">Изменить</button>
-    </form>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <div>
+                <h1>Task Manager</h1>
+                <p>Твой личный планировщик</p>
+            </div>
+        </div>
 
-
-</li>
-{% endfor %}
-</ol>
-    <div class="pagination">
-{% if page_obj.has_previous %}
-<a href="?page={{ page_obj.previous_page_number }}&search={{ poisk }}&sort={{ sort }}">Предыдущая</a>
-{% endif %}
-
-<span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
-
-{% if page_obj.has_next %}
-<a href="?page={{ page_obj.next_page_number }}&search={{ poisk }}&sort={{ sort }}">Следующая</a>
-{% endif %}
-    </div>
-    <h1>Выполненные задачи: </h1> <br>
-    <ol>
-    {% for i in completed_task %}
-    <li>
-        {{i}}
-        <form method="POST" action="/delete/{{ i.id }}/">
+        <form method="POST" action="/logout/">
             {% csrf_token %}
-            <button type="button" class='delete-btn open-delete-modal' data-url="/delete/{{ i.id }}/">Удалить</button>
+            <button class="logout-btn" type="submit">Выйти</button>
         </form>
+    </header>
 
-        <form method="POST" action="/restore/{{ i.id }}/">
+    <!-- Приветствие -->
+    <section class="welcome">
+        <h2>Добро пожаловать!</h2>
+        <p>Планируй дела и достигай своих целей.</p>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats">
+        <div class="stat-card">
+            <span class="stat-label">Всего задач</span>
+            <strong>{{ total_tasks }}</strong>
+            <span class="stat-icon">▤</span>
+        </div>
+
+        <div class="stat-card completed-stat">
+            <span class="stat-label">Выполнено</span>
+            <strong>{{ completed_count }}</strong>
+            <span class="stat-icon">✓</span>
+        </div>
+
+        <div class="stat-card active-stat">
+            <span class="stat-label">Осталось</span>
+            <strong>{{ active_count }}</strong>
+            <span class="stat-icon">◷</span>
+        </div>
+    </section>
+
+    <!-- Добавление задачи -->
+    <section class="panel add-panel">
+        <div class="section-heading">
+            <div>
+                <h2>Новая задача</h2>
+                <p>Что нужно сделать?</p>
+            </div>
+        </div>
+
+        <form method="POST" action="/add/" class="add-form">
             {% csrf_token %}
-            <input type="hidden" name="sort" value="{{ sort }}">
-            <input type="hidden" name="search" value="{{ poisk }}">
-            <button class="restore-btn" type="submit">Вернуть</button>
+            <input
+                type="text"
+                name="title"
+                placeholder="Напиши свою задачу..."
+                required
+                maxlength="200"
+            >
+            <button class="add-btn" type="submit">+ Добавить задачу</button>
         </form>
-    </li>
-    {% endfor %}
-    </ol>
-    <form method="POST" action="/add/">
-        {% csrf_token %}
-        <input type="text" name="title">
-        <button class="add-btn" type="submit">Добавить</button>
-    </form>
+    </section>
+
+    <!-- Поиск и сортировка -->
+    <section class="panel filters-panel">
+        <form method="GET" action="/" class="filter-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Поиск задач..."
+                value="{{ poisk }}"
+            >
+
+            <select name="sort">
+                <option value="new" {% if sort == 'new' %}selected{% endif %}>
+                    Сначала новые
+                </option>
+                <option value="old" {% if sort == 'old' %}selected{% endif %}>
+                    Сначала старые
+                </option>
+                <option value="title" {% if sort == 'title' %}selected{% endif %}>
+                    По алфавиту
+                </option>
+            </select>
+
+            <button class="apply-btn" type="submit">Найти</button>
+        </form>
+    </section>
+
+    <!-- Активные задачи -->
+    <section class="tasks-section">
+        <div class="section-heading">
+            <div>
+                <h2>Мои задачи</h2>
+                <p>То, что ещё предстоит сделать</p>
+            </div>
+            <span class="section-count">{{ active_count }}</span>
+        </div>
+
+        <div class="task-list">
+            {% for i in page_obj %}
+                <article class="task-card">
+                    <div class="task-title">
+                        <span class="task-dot"></span>
+                        <span>{{ i.title }}</span>
+                    </div>
+
+                    <div class="task-actions">
+                        <form method="POST" action="/complete/{{ i.id }}/">
+                            {% csrf_token %}
+                            <button class="complete-btn" type="submit">
+                                ✓ Выполнено
+                            </button>
+                        </form>
+
+                        <form method="POST" action="/update/{{ i.id }}/"
+                              class="edit-form">
+                            {% csrf_token %}
+                            <input
+                                type="text"
+                                name="title"
+                                placeholder="Новое название"
+                                required
+                                maxlength="200"
+                            >
+                            <button class="update-btn" type="submit">
+                                Изменить
+                            </button>
+                        </form>
+
+                        <form method="POST" action="/delete/{{ i.id }}/">
+                            {% csrf_token %}
+                            <button
+                                type="button"
+                                class="delete-btn open-delete-modal"
+                                data-url="/delete/{{ i.id }}/"
+                            >
+                                Удалить
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <div class="empty-icon">✓</div>
+                    <h3>Активных задач пока нет</h3>
+                    <p>Добавь новую задачу или измени параметры поиска.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Пагинация -->
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&search={{ poisk }}&sort={{ sort }}">
+                ← Назад
+            </a>
+        {% endif %}
+
+        <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&search={{ poisk }}&sort={{ sort }}">
+                Далее →
+            </a>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+    <!-- Выполненные задачи -->
+    <section class="tasks-section completed-section">
+        <div class="section-heading">
+            <div>
+                <h2>Выполненные задачи</h2>
+                <p>Уже сделано — отличный результат!</p>
+            </div>
+            <span class="section-count">{{ completed_count }}</span>
+        </div>
+
+        <div class="task-list">
+            {% for i in completed_task %}
+                <article class="task-card completed-card">
+                    <div class="task-title">
+                        <span class="completed-check">✓</span>
+                        <span>{{ i.title }}</span>
+                    </div>
+
+                    <div class="task-actions">
+                        <form method="POST" action="/restore/{{ i.id }}/">
+                            {% csrf_token %}
+                            <input type="hidden" name="sort" value="{{ sort }}">
+                            <input type="hidden" name="search" value="{{ poisk }}">
+                            <button class="restore-btn" type="submit">
+                                ↶ Вернуть
+                            </button>
+                        </form>
+
+                        <form method="POST" action="/delete/{{ i.id }}/">
+                            {% csrf_token %}
+                            <button
+                                type="button"
+                                class="delete-btn open-delete-modal"
+                                data-url="/delete/{{ i.id }}/"
+                            >
+                                Удалить
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <p>Пока нет выполненных задач.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Сообщения Django -->
     {% for i in messages %}
         <div class="message {{ i.tags }}">
             {{ i }}
         </div>
     {% endfor %}
 
-    Всего задач : {{ total_tasks }} <br>
-    Выполнено : {{ completed_count }} <br>
-    Осталось : {{ active_count }} <br>
-
-    <form method="POST" action="/logout/">
-        {% csrf_token %}
-        <button class="logout-btn" type="submit">Выйти из аккаунта</button>
-    </form>
-
+    <!-- Модальное окно удаления -->
     <div id="delete-modal" class="modal">
         <div class="modal-content">
             <h2>Удалить задачу?</h2>
             <p>Вы действительно хотите удалить эту задачу?</p>
 
-            <button id="cancel-delete">Отмена</button>
+            <div class="modal-actions">
+                <button id="cancel-delete" type="button">Отмена</button>
 
-            <form id="confirm-delete-form" method="POST">
-                {% csrf_token %}
-                <button class="delete-btn" type="submit">Удалить</button>
-            </form>
+                <form id="confirm-delete-form" method="POST">
+                    {% csrf_token %}
+                    <button class="delete-btn" type="submit">
+                        Удалить
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
+
+</div>
+
 <script src="{% static 'tasks/script.js' %}"></script>
 </body>
 </html>

@@ -830,3 +830,226 @@ body:not(.auth-page) .pagination {
         gap: 10px;
     }
 }
+
+/* ===== НОВАЯ ГЛАВНАЯ СТРАНИЦА ===== */
+
+.dashboard-page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-page .dashboard {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px 24px;
+}
+
+.dashboard-page .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.dashboard-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.dashboard-page .logout-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.dashboard-page .welcome {
+    margin-bottom: 30px;
+}
+
+.dashboard-page .welcome h1 {
+    text-align: left;
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.dashboard-page .welcome p {
+    color: #64748b;
+    margin: 0;
+}
+
+.dashboard-page .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-page .stat-card,
+.dashboard-page .panel,
+.dashboard-page .task-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-page .stat-card p {
+    color: #64748b;
+    margin: 0 0 10px;
+}
+
+.dashboard-page .stat-card strong {
+    font-size: 28px;
+}
+
+.dashboard-page .panel {
+    margin-bottom: 24px;
+}
+
+.dashboard-page .panel h2 {
+    text-align: left;
+    margin: 0 0 18px;
+    font-size: 21px;
+}
+
+.dashboard-page input,
+.dashboard-page select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+}
+
+.dashboard-page button {
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dashboard-page .add-btn,
+.dashboard-page .apply-btn,
+.dashboard-page .complete-btn,
+.dashboard-page .restore-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.dashboard-page .delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.dashboard-page .task-list {
+    display: grid;
+    gap: 14px;
+}
+
+.dashboard-page .task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dashboard-page .task-title {
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dashboard-page .task-actions form {
+    margin: 0;
+}
+
+.dashboard-page .empty-state {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+    background: white;
+    border-radius: 14px;
+}
+
+.dashboard-page .completed-section {
+    opacity: 0.8;
+}
+
+.dashboard-page .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+
+@media (max-width: 600px) {
+    .dashboard-page .dashboard {
+        padding: 20px 14px;
+    }
+
+    .dashboard-page .header {
+        margin-bottom: 28px;
+    }
+
+    .dashboard-page .brand {
+        font-size: 19px;
+    }
+
+    .dashboard-page .welcome h1 {
+        font-size: 26px;
+    }
+
+    .dashboard-page .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .dashboard-page .stat-card {
+        padding: 16px;
+    }
+
+    .dashboard-page .stat-card strong {
+        font-size: 24px;
+    }
+
+    .dashboard-page .panel,
+    .dashboard-page .task-card {
+        padding: 17px;
+    }
+
+    .dashboard-page .task-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-page .task-actions button {
+        width: 100%;
+    }
+
+    .dashboard-page .task-actions form {
+        width: 100%;
+    }
+
+    .dashboard-page .task-actions form button {
+        width: 100%;
+    }
+}

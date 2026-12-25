@@ -1,0 +1,660 @@
+/* ===== ОСНОВНЫЕ НАСТРОЙКИ ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body.dashboard-page {
+    margin: 0;
+    padding: 35px 20px;
+    background: #f4f7fb;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* ===== ШАПКА ===== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2563eb;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    border-radius: 14px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.logout-btn {
+    background: white;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ===== ПРИВЕТСТВИЕ ===== */
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    margin: 0 0 9px;
+    font-size: 30px;
+}
+
+.welcome p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* ===== СТАТИСТИКА ===== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.stat-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: #1e293b;
+}
+
+.stat-icon {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 20px;
+}
+
+.completed-stat .stat-icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.active-stat .stat-icon {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+/* ===== ПАНЕЛИ ===== */
+
+.panel {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.section-heading p {
+    margin: 7px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.section-count {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ===== ПОЛЯ ВВОДА ===== */
+
+input,
+select {
+    min-width: 0;
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #60a5fa;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* ===== КНОПКИ ===== */
+
+button {
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(0.95);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.add-btn,
+.apply-btn {
+    background: #2563eb;
+    color: white;
+    padding: 0 20px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.complete-btn {
+    background: #ecfdf5;
+    color: #059669;
+    padding: 11px 14px;
+    border-radius: 9px;
+}
+
+.update-btn {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 11px 14px;
+    border-radius: 9px;
+}
+
+.delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 11px 14px;
+    border-radius: 9px;
+}
+
+.restore-btn {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 11px 14px;
+    border-radius: 9px;
+}
+
+/* ===== ДОБАВЛЕНИЕ ЗАДАЧИ ===== */
+
+.add-form {
+    display: flex;
+    gap: 12px;
+}
+
+.add-form input {
+    flex: 1;
+}
+
+/* ===== ПОИСК И СОРТИРОВКА ===== */
+
+.filter-form {
+    display: grid;
+    grid-template-columns: 1fr 200px auto;
+    gap: 12px;
+}
+
+/* ===== СПИСКИ ЗАДАЧ ===== */
+
+.tasks-section {
+    margin: 35px 0;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.task-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 19px 20px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.task-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.task-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    background: #3b82f6;
+    border-radius: 50%;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.task-actions form {
+    margin: 0;
+}
+
+.edit-form {
+    display: flex;
+    gap: 7px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.edit-form input {
+    height: 39px;
+    font-size: 13px;
+}
+
+.completed-card {
+    background: #fbfdfc;
+}
+
+.completed-card .task-title {
+    color: #94a3b8;
+}
+
+.completed-card .task-title > span:last-child {
+    text-decoration: line-through;
+}
+
+.completed-check {
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+/* ===== ПУСТОЙ СПИСОК ===== */
+
+.empty-state {
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 15px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.empty-state p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ===== ПАГИНАЦИЯ ===== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.pagination a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===== СООБЩЕНИЯ ===== */
+
+.message {
+    padding: 14px 17px;
+    margin: 15px 0;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 14px;
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.modal-content p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-actions > button {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 11px 15px;
+    border-radius: 9px;
+}
+
+.modal-actions form {
+    margin: 0;
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+
+@media (max-width: 600px) {
+
+    body.dashboard-page {
+        padding: 20px 13px;
+    }
+
+    .header {
+        margin-bottom: 30px;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 21px;
+        border-radius: 12px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .logout-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .welcome {
+        margin-bottom: 23px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .stat-card {
+        padding: 15px 17px;
+        border-radius: 13px;
+    }
+
+    .stat-label {
+        margin-bottom: 7px;
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        right: 16px;
+        top: 15px;
+    }
+
+    .panel {
+        padding: 18px 15px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .add-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .add-form button {
+        width: 100%;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .filter-form button {
+        width: 100%;
+    }
+
+    .tasks-section {
+        margin: 27px 0;
+    }
+
+    .task-card {
+        padding: 16px 14px;
+        border-radius: 12px;
+    }
+
+    .task-title {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .task-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .task-actions form {
+        width: 100%;
+    }
+
+    .task-actions button {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .edit-form {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .edit-form input {
+        width: 100%;
+        height: 42px;
+    }
+
+    .pagination {
+        gap: 12px;
+        padding: 15px 10px;
+        font-size: 12px;
+    }
+
+    .pagination a {
+        padding: 8px;
+    }
+
+    .modal-content {
+        padding: 22px 18px;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+
+    .modal-actions > button,
+    .modal-actions form,
+    .modal-actions form button {
+        flex: 1;
+    }
+}
