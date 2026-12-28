@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
     <title>Task Manager</title>
 </head>
@@ -27,6 +30,13 @@
         </form>
     </header>
 
+    <!-- Сообщения Django -->
+    {% for i in messages %}
+        <div class="message {{ i.tags }}">
+            {{ i }}
+        </div>
+    {% endfor %}
+
     <!-- Приветствие -->
     <section class="welcome">
         <h2>Добро пожаловать!</h2>
@@ -38,24 +48,25 @@
         <div class="stat-card">
             <span class="stat-label">Всего задач</span>
             <strong>{{ total_tasks }}</strong>
-            <span class="stat-icon">▤</span>
         </div>
 
         <div class="stat-card completed-stat">
             <span class="stat-label">Выполнено</span>
             <strong>{{ completed_count }}</strong>
-            <span class="stat-icon">✓</span>
         </div>
 
         <div class="stat-card active-stat">
             <span class="stat-label">Осталось</span>
             <strong>{{ active_count }}</strong>
-            <span class="stat-icon">◷</span>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+            <span style="width: {% widthratio completed_count total_tasks 100 %}%"></span>
         </div>
     </section>
 
     <!-- Добавление задачи -->
-    <section class="panel add-panel">
+    <section class="add-panel">
         <div class="section-heading">
             <div>
                 <h2>Новая задача</h2>
@@ -77,7 +88,7 @@
     </section>
 
     <!-- Поиск и сортировка -->
-    <section class="panel filters-panel">
+    <section class="filters-panel">
         <form method="GET" action="/" class="filter-form">
             <input
                 type="text"
@@ -128,20 +139,23 @@
                             </button>
                         </form>
 
-                        <form method="POST" action="/update/{{ i.id }}/"
-                              class="edit-form">
-                            {% csrf_token %}
-                            <input
-                                type="text"
-                                name="title"
-                                placeholder="Новое название"
-                                required
-                                maxlength="200"
-                            >
-                            <button class="update-btn" type="submit">
-                                Изменить
-                            </button>
-                        </form>
+                        <details class="edit-toggle">
+                            <summary>Изменить</summary>
+                            <form method="POST" action="/update/{{ i.id }}/"
+                                  class="edit-form">
+                                {% csrf_token %}
+                                <input
+                                    type="text"
+                                    name="title"
+                                    placeholder="Новое название"
+                                    required
+                                    maxlength="200"
+                                >
+                                <button class="update-btn" type="submit">
+                                    Сохранить
+                                </button>
+                            </form>
+                        </details>
 
                         <form method="POST" action="/delete/{{ i.id }}/">
                             {% csrf_token %}
@@ -169,7 +183,7 @@
     {% if page_obj.paginator.num_pages > 1 %}
     <nav class="pagination">
         {% if page_obj.has_previous %}
-            <a href="?page={{ page_obj.previous_page_number }}&search={{ poisk }}&sort={{ sort }}">
+            <a href="?page={{ page_obj.previous_page_number }}&search={{ poisk|urlencode }}&sort={{ sort }}">
                 ← Назад
             </a>
         {% endif %}
@@ -177,7 +191,7 @@
         <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
 
         {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}&search={{ poisk }}&sort={{ sort }}">
+            <a href="?page={{ page_obj.next_page_number }}&search={{ poisk|urlencode }}&sort={{ sort }}">
                 Далее →
             </a>
         {% endif %}
@@ -231,13 +245,6 @@
             {% endfor %}
         </div>
     </section>
-
-    <!-- Сообщения Django -->
-    {% for i in messages %}
-        <div class="message {{ i.tags }}">
-            {{ i }}
-        </div>
-    {% endfor %}
 
     <!-- Модальное окно удаления -->
     <div id="delete-modal" class="modal">

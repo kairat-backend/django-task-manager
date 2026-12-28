@@ -2,6 +2,10 @@
 
 A task management web application built with Python and Django.
 
+## Live Demo
+
+https://django-task-manager-6id5.onrender.com
+
 ## Features
 
 - User registration and authentication
@@ -18,10 +22,11 @@ A task management web application built with Python and Django.
 
 - Python
 - Django
-- SQLite
+- PostgreSQL
 - HTML
 - CSS
 - JavaScript
+- Docker
 - Git and GitHub
 
 ## Installation
@@ -49,7 +54,7 @@ A task management web application built with Python and Django.
 5. Install dependencies:
 
   
-   pip install Django python-dotenv
+   pip install -r requirements.txt
    
 6. Create a .env file and add your own Django SECRET_KEY:
 
@@ -68,4 +73,4 @@ A task management web application built with Python and Django.
    
 ## Status
 
-The project is under development.
+Completed — the application is deployed and running.
