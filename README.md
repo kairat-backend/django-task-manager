@@ -6,6 +6,17 @@ A task management web application built with Python and Django.
 
 https://django-task-manager-6id5.onrender.com
 
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Active Tasks
+![Active Tasks](screenshots/active-tasks.png)
+
+### Completed Tasks
+![Completed Tasks](screenshots/completed-tasks.png)
+
 ## Features
 
 - User registration and authentication
